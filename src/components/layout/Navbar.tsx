@@ -13,8 +13,8 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Home', path: '/', sectionId: 'home' },
-    { name: 'About', path: '/about', sectionId: 'about' },
     { name: 'Programs', path: '/programs', sectionId: 'programs' },
+    { name: 'About', path: '/about', sectionId: 'about' },
     { name: 'Projects', path: '/projects', sectionId: 'projects' },
     { name: 'Resources', path: '/resources' },
     { name: 'Verify', path: '/verify', icon: ShieldCheck },
@@ -43,8 +43,8 @@ export const Navbar: React.FC = () => {
       const sections = [
         { id: 'contact', el: document.getElementById('contact') },
         { id: 'projects', el: document.getElementById('projects') },
-        { id: 'programs', el: document.getElementById('programs') },
         { id: 'about', el: document.getElementById('about') },
+        { id: 'programs', el: document.getElementById('programs') },
         { id: 'home', el: document.getElementById('home') },
       ]
 

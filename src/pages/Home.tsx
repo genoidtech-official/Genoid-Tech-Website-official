@@ -87,22 +87,27 @@ export const Home: React.FC = () => {
     }
   ]
 
-  // Filter featured programs (published)
-  const featuredPrograms = programs.filter(p => p.isPublished).slice(0, 4)
+  // Filter featured programs (published) — prioritize Upcoming/Enrolling first
+  const featuredPrograms = [...programs.filter(p => p.isPublished)]
+    .sort((a, b) => {
+      const rank = (s: string) => (s === 'Enrolling' ? 0 : s === 'Upcoming' ? 1 : s === 'In Progress' ? 2 : 3)
+      return rank(a.status) - rank(b.status)
+    })
+    .slice(0, 6)
 
-  // Filter featured projects
-  const featuredProjects = projects.slice(0, 6)
+  // Filter featured projects (compact proof-of-work row below courses)
+  const featuredProjects = projects.slice(0, 3)
 
   return (
-    <div className="space-y-24 sm:space-y-32 pb-20">
+    <div className="space-y-20 sm:space-y-28 pb-20">
       
       {/* 1. HERO SECTION */}
-      <section id="home" className="relative pt-12 sm:pt-20 lg:pt-28 overflow-hidden">
+      <section id="home" className="relative pt-12 sm:pt-20 lg:pt-24 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           
           {/* Tagline Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-300 shadow-inner mb-6 sm:mb-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-300 shadow-sm mb-6 sm:mb-8 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs sm:text-sm font-mono tracking-wider font-semibold text-slate-600">
               {BRAND.pillLabel}
             </span>
@@ -122,26 +127,103 @@ export const Home: React.FC = () => {
           </p>
 
           {/* Primary & Secondary CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto mb-16">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-2xl mx-auto mb-12">
             <Link
               to="/programs"
               className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-blue-600 via-electric-500 to-blue-600 hover:from-blue-500 hover:to-electric-400 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/35 transition-all duration-300 group"
             >
-              <span>Explore Programs</span>
+              <span>Explore Our Courses</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
 
-            <Link
-              to="/projects"
+            <a
+              href="#programs"
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById('programs')?.scrollIntoView({ behavior: 'smooth' })
+              }}
               className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-base font-medium text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 transition-all duration-300 shadow-sm"
             >
-              <span>Discover Our Projects</span>
+              <span>View Featured Cohorts</span>
+            </a>
+          </div>
+
+          {/* Course Highlights Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+            {[
+              { icon: Presentation, label: 'Live Cohorts', sub: 'Interactive online sessions' },
+              { icon: Bot, label: 'AI & Python Tracks', sub: 'Industry-ready curriculum' },
+              { icon: Rocket, label: 'Hands-On Projects', sub: 'Build real applications' },
+              { icon: ShieldCheck, label: 'Verified Certificates', sub: 'Checkable credential IDs' },
+            ].map((stat, i) => {
+              const Icon = stat.icon
+              return (
+                <div
+                  key={i}
+                  className="p-4 rounded-2xl bg-white border border-slate-200 shadow-card-soft flex flex-col items-center text-center"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center mb-2.5">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="text-sm font-bold text-slate-900">{stat.label}</span>
+                  <span className="text-xs text-slate-500 mt-0.5">{stat.sub}</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. FEATURED COURSES & WORKSHOPS (PRIMARY SPOTLIGHT) */}
+      <section id="programs" className="relative bg-slate-50/80 border-y border-slate-200 py-16 sm:py-24 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="max-w-2xl">
+              <span className="text-xs uppercase font-mono font-semibold tracking-widest text-blue-700 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 inline-block mb-4">
+                Flagship Courses & Workshops
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Learn Practical Skills with <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-600">Our Courses</span>
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                Structured live cohorts, weekend intensives, and hands-on mentorship designed to take you from fundamentals to real-world AI, Python, Data Analytics, and Full-Stack projects.
+              </p>
+            </div>
+
+            <Link
+              to="/programs"
+              className="whitespace-nowrap inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-md shadow-blue-600/20 transition-all self-start md:self-auto"
+            >
+              <span>View All Courses</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {/* Programs Grid — Full Featured Spotlight */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {featuredPrograms.map((prog) => (
+              <ProgramCard
+                key={prog.id}
+                program={prog}
+                showRegister={true}
+                onRegister={handleOpenRegister}
+              />
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              to="/programs"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-blue-700 bg-white hover:bg-blue-50 border border-blue-200 shadow-sm transition-colors"
+            >
+              <span>Explore All Programs, Syllabi & Pricing</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 2. WHAT WE DO (OUR SERVICES) */}
+      {/* 3. WHAT WE DO (OUR SERVICES) */}
       <section id="about" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
           <span className="text-xs font-mono font-medium tracking-widest text-sky-600 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-500/30 inline-block mb-4 shadow-sm">
@@ -151,7 +233,7 @@ export const Home: React.FC = () => {
             What We <span className="text-emerald-700">Do</span>
           </h2>
           <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-normal">
-            We deliver innovative technology solutions and learning opportunities to help businesses grow and individuals build future-ready skills. From idea to execution, we turn your vision into powerful digital experiences.
+            Alongside our flagship courses and workshops, we deliver practical technology solutions to help businesses grow and individuals build future-ready skills.
           </p>
         </div>
 
@@ -162,7 +244,7 @@ export const Home: React.FC = () => {
               <Link
                 key={index}
                 to={item.link}
-                className="group relative p-7 sm:p-8 rounded-2xl bg-white/60 border border-slate-200 hover:border-slate-300 hover:bg-slate-50/70 transition-all duration-300 flex flex-col justify-between hover:shadow-card-hover hover:-translate-y-1 backdrop-blur-sm"
+                className="group relative p-7 sm:p-8 rounded-2xl bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50/70 transition-all duration-300 flex flex-col justify-between hover:shadow-card-hover hover:-translate-y-1"
               >
                 <div>
                   <div className={`w-11 h-11 rounded-xl ${item.iconBoxClass} flex items-center justify-center mb-5 group-hover:scale-105 transition-transform duration-300 shadow-sm`}>
@@ -188,67 +270,31 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. FEATURED PROGRAMS */}
-      <section id="programs" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <span className="text-xs uppercase font-mono tracking-widest text-emerald-700 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-200">
-              Skill Development
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-4">
-              Featured Programs & Workshops
-            </h2>
-            <p className="text-slate-500 text-sm sm:text-base mt-2">
-              Cohort-based learning, practical mentorship, and hands-on capstone builds.
-            </p>
-          </div>
-
-          <Link
-            to="/programs"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors self-start sm:self-auto"
-          >
-            <span>View All Programs</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {featuredPrograms.map((prog) => (
-            <ProgramCard
-              key={prog.id}
-              program={prog}
-              showRegister={false}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* 4. PROJECTS & INNOVATION */}
+      {/* 4. PROJECTS & INNOVATION (Compact Showcase) */}
       <section id="projects" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-28">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <span className="text-xs uppercase font-mono tracking-widest text-blue-600 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-200">
+            <span className="text-xs uppercase font-mono tracking-widest text-slate-600 px-3 py-1 rounded-md bg-slate-100 border border-slate-200">
               Build & Showcase
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mt-4">
-              Projects & Innovation
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-4">
+              Selected Projects
             </h2>
             <p className="text-slate-500 text-sm sm:text-base mt-2">
-              Practical applications, open-source utilities, and AI pipelines developed by Genoid Tech.
+              Real-world applications built by Genoid Tech — the same practical standard we teach inside our courses.
             </p>
           </div>
 
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors self-start sm:self-auto"
+            className="whitespace-nowrap inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors self-start sm:self-auto"
           >
-            <span>Explore All Projects</span>
+            <span>Explore All Projects ({projects.length})</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
           {featuredProjects.map((proj) => (
             <ProjectCard key={proj.id} project={proj} />
           ))}
@@ -305,7 +351,7 @@ export const Home: React.FC = () => {
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-50/60 border border-slate-200">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 mb-4">
                 <Workflow className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Real-World Application Development</h3>
@@ -315,7 +361,7 @@ export const Home: React.FC = () => {
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-50/60 border border-slate-200">
-              <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-600 mb-4">
                 <Users className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Community & Technical Exploration</h3>
@@ -403,16 +449,16 @@ export const Home: React.FC = () => {
             rel="noopener noreferrer"
             className="group p-6 rounded-2xl bg-white/60 border border-slate-200 hover:border-pink-500/50 hover:bg-slate-50/70 transition-all flex flex-col items-center text-center"
           >
-            <div className="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 mb-4 group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-center text-pink-600 mb-4 group-hover:scale-110 transition-transform">
               <InstagramIcon className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-bold text-slate-900 group-hover:text-pink-400 transition-colors">
+            <h3 className="text-base font-bold text-slate-900 group-hover:text-pink-600 transition-colors">
               Instagram
             </h3>
             <p className="text-xs text-slate-500 mt-2 mb-4">
               Daily tech tips, developer carousels, coding bite-sized lessons, and brand updates.
             </p>
-            <span className="inline-flex items-center gap-1 text-xs font-mono text-pink-400 mt-auto">
+            <span className="inline-flex items-center gap-1 text-xs font-mono text-pink-600 mt-auto">
               <span>@genoidtechofficial</span>
               <ExternalLink className="w-3 h-3" />
             </span>
