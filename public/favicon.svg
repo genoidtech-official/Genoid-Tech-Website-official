@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gt-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066FF" />
+      <stop offset="60%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="#0A0E1A" />
+  <rect width="98" height="98" x="1" y="1" rx="23" fill="none" stroke="url(#gt-grad)" stroke-width="2" opacity="0.4" />
+  <!-- GT Monogram Geometric Icon -->
+  <g fill="none" stroke="url(#gt-grad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- G shape -->
+    <path d="M 46 32 C 40 28, 28 28, 24 38 C 20 50, 20 62, 26 70 C 32 78, 44 76, 48 68 L 48 56 L 36 56" />
+    <!-- T shape -->
+    <path d="M 52 34 L 80 34" />
+    <path d="M 66 34 L 66 74" />
+  </g>
+  <circle cx="78" cy="70" r="4" fill="#10B981" filter="url(#glow)" />
+</svg>
