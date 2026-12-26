@@ -16,6 +16,7 @@ import {
   BookOpen
 } from 'lucide-react'
 import { useData } from '../context/DataContext'
+import { getSafeRegistrationUrl } from '../lib/utils'
 import { RegistrationModal } from '../components/ui/RegistrationModal'
 import { BRAND } from '../data/constants'
 
@@ -49,6 +50,7 @@ export const ProgramDetail: React.FC = () => {
 
   const isFree = program.isFree || program.price === 0
   const isUpcomingOrEnrolling = program.status === 'Upcoming' || program.status === 'Enrolling'
+  const registrationLink = getSafeRegistrationUrl(program.registrationUrl)
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -175,13 +177,25 @@ export const ProgramDetail: React.FC = () => {
 
           <div className="space-y-3">
             {isUpcomingOrEnrolling ? (
-              <button
-                onClick={() => setIsModalOpen(true)}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-lg shadow-blue-600/30 transition-all active:scale-95"
-              >
-                <span>Register Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              registrationLink ? (
+                <a
+                  href={registrationLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-lg shadow-blue-600/30 transition-all active:scale-95"
+                >
+                  <span>Register Now</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <button
+                  onClick={() => setIsModalOpen(true)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-lg shadow-blue-600/30 transition-all active:scale-95"
+                >
+                  <span>Register Now</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )
             ) : (
               <div className="p-3.5 rounded-xl text-center bg-slate-100/80 border border-slate-300 text-xs text-slate-600">
                 <span className="font-semibold text-slate-800 block mb-0.5">Cohort Concluded</span>
@@ -333,7 +347,7 @@ export const ProgramDetail: React.FC = () => {
 
       {/* Bottom Registration Card */}
       {isUpcomingOrEnrolling ? (
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-white via-blue-950/40 to-white border border-blue-200 text-center space-y-4">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-blue-50 via-white to-emerald-50 border border-blue-200 text-center space-y-4">
           <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Ready to join {program.title}?
           </h3>
@@ -341,12 +355,24 @@ export const ProgramDetail: React.FC = () => {
             Reserve your place or reach out directly to the admissions team with any syllabus questions.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className="px-8 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 shadow-lg shadow-blue-500/30 transition-all"
-            >
-              Register for this Cohort
-            </button>
+            {registrationLink ? (
+              <a
+                href={registrationLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 shadow-lg shadow-blue-500/30 transition-all"
+              >
+                <span>Register for this Cohort</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            ) : (
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="px-8 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 shadow-lg shadow-blue-500/30 transition-all"
+              >
+                Register for this Cohort
+              </button>
+            )}
           </div>
         </div>
       ) : (

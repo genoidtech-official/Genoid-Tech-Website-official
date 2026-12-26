@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Clock, Globe, Laptop, ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
 import { Program } from '../../types'
+import { getSafeRegistrationUrl } from '../../lib/utils'
 
 interface ProgramCardProps {
   program: Program
@@ -16,7 +17,8 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
 }) => {
   const isFree = program.isFree || program.price === 0
   const isUpcomingOrEnrolling = program.status === 'Upcoming' || program.status === 'Enrolling'
-  const canRegister = Boolean(showRegister && onRegister && isUpcomingOrEnrolling)
+  const registrationLink = getSafeRegistrationUrl(program.registrationUrl)
+  const canRegister = Boolean(showRegister && isUpcomingOrEnrolling && (registrationLink || onRegister))
 
   return (
     <div className="group relative flex flex-col justify-between rounded-2xl bg-white/60 border border-slate-200 hover:border-slate-300 backdrop-blur-sm transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 overflow-hidden">
@@ -146,13 +148,25 @@ export const ProgramCard: React.FC<ProgramCardProps> = ({
           </Link>
 
           {canRegister && (
-            <button
-              onClick={() => onRegister?.(program)}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-sm shadow-blue-500/20 transition-all active:scale-95"
-            >
-              <span>Register Now</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            registrationLink ? (
+              <a
+                href={registrationLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-sm shadow-blue-500/20 transition-all active:scale-95"
+              >
+                <span>Register Now</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            ) : (
+              <button
+                onClick={() => onRegister?.(program)}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-electric-500 hover:from-blue-500 hover:to-electric-400 shadow-sm shadow-blue-500/20 transition-all active:scale-95"
+              >
+                <span>Register Now</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )
           )}
         </div>
       </div>

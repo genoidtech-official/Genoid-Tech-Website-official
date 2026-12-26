@@ -13,3 +13,11 @@ export function formatDate(dateString: string): string {
     return dateString
   }
 }
+
+export function getSafeRegistrationUrl(url?: string): string | null {
+  const trimmed = (url || '').trim()
+  if (!trimmed) return null
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return null
+  if (/^https?:\/\//i.test(trimmed)) return trimmed
+  return `https://${trimmed}`
+}
