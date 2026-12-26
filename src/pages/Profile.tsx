@@ -77,7 +77,7 @@ export const Profile: React.FC = () => {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center gap-3">
         <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
-        <p className="text-sm text-slate-400 font-mono">Loading your Genoid Tech profile...</p>
+        <p className="text-sm text-slate-500 font-mono">Loading your Genoid Tech profile...</p>
       </div>
     )
   }
@@ -148,7 +148,7 @@ export const Profile: React.FC = () => {
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-r from-blue-600/10 via-electric-500/5 to-emerald-500/10 blur-[140px] pointer-events-none" />
 
       {/* Header Profile Card */}
-      <div className="relative rounded-2xl bg-gradient-to-br from-navy-900/90 via-slate-900/90 to-navy-950/90 border border-slate-800 p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
+      <div className="relative rounded-2xl bg-gradient-to-br from-white via-slate-50 to-slate-50 border border-slate-200 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-slate-900/5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           {/* Avatar and basic info */}
           <div className="flex items-center gap-4 sm:gap-6">
@@ -157,25 +157,25 @@ export const Profile: React.FC = () => {
             </div>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                   {user.fullName || 'Genoid Tech Learner'}
                 </h1>
                 {isAdmin ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 border border-emerald-200">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Administrator
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-400 border border-blue-500/30">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-600 border border-blue-200">
                     <Sparkles className="w-3.5 h-3.5" />
                     Verified Student
                   </span>
                 )}
               </div>
-              <p className="text-sm font-mono text-slate-400">{user.email}</p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 pt-1">
+              <p className="text-sm font-mono text-slate-500">{user.email}</p>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 pt-1">
                 <span className="flex items-center gap-1">
-                  <Database className="w-3.5 h-3.5 text-emerald-400" />
+                  <Database className="w-3.5 h-3.5 text-emerald-700" />
                   {isBackendConnected ? 'Supabase DB Connected' : 'Local Storage Mode'}
                 </span>
                 <span className="text-slate-600">•</span>
@@ -192,7 +192,7 @@ export const Profile: React.FC = () => {
             {isAdmin && (
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-700/60 transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors shadow-sm"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Admin Dashboard</span>
@@ -202,11 +202,11 @@ export const Profile: React.FC = () => {
               type="button"
               onClick={handleSignOut}
               disabled={isSigningOut}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-red-400 hover:text-red-300 bg-red-950/30 hover:bg-red-950/60 border border-red-800/40 hover:border-red-700/60 transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-50 border border-red-200 hover:border-red-300 transition-colors shadow-sm"
             >
               {isSigningOut ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-red-400" />
+                  <Loader2 className="w-4 h-4 animate-spin text-red-600" />
                   <span>Signing out...</span>
                 </>
               ) : (
@@ -220,34 +220,34 @@ export const Profile: React.FC = () => {
         </div>
 
         {/* Quick Stats Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-800/80">
-          <div className="bg-slate-900/50 rounded-xl p-3.5 border border-slate-800/60 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 flex-shrink-0">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 pt-6 border-t border-slate-200">
+          <div className="bg-slate-50/50 rounded-xl p-3.5 border border-slate-200 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-200 flex items-center justify-center text-blue-600 flex-shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400">Enrolled Programs</p>
-              <p className="text-lg font-bold text-white font-mono">{userRegistrations.length}</p>
+              <p className="text-xs text-slate-500">Enrolled Programs</p>
+              <p className="text-lg font-bold text-slate-900 font-mono">{userRegistrations.length}</p>
             </div>
           </div>
 
-          <div className="bg-slate-900/50 rounded-xl p-3.5 border border-slate-800/60 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
+          <div className="bg-slate-50/50 rounded-xl p-3.5 border border-slate-200 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-700 flex-shrink-0">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400">Verified Credentials</p>
-              <p className="text-lg font-bold text-white font-mono">{userCertificates.length}</p>
+              <p className="text-xs text-slate-500">Verified Credentials</p>
+              <p className="text-lg font-bold text-slate-900 font-mono">{userCertificates.length}</p>
             </div>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 bg-slate-900/50 rounded-xl p-3.5 border border-slate-800/60 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 flex-shrink-0">
+          <div className="col-span-2 sm:col-span-1 bg-slate-50/50 rounded-xl p-3.5 border border-slate-200 flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-200 flex items-center justify-center text-purple-600 flex-shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs text-slate-400">Primary Focus</p>
-              <p className="text-xs font-semibold text-white truncate max-w-[140px]">
+              <p className="text-xs text-slate-500">Primary Focus</p>
+              <p className="text-xs font-semibold text-slate-900 truncate max-w-[140px]">
                 {user.interest || 'AI & Engineering'}
               </p>
             </div>
@@ -256,14 +256,14 @@ export const Profile: React.FC = () => {
       </div>
 
       {/* Tabs Switcher */}
-      <div className="flex border-b border-slate-800 gap-2 sm:gap-6 overflow-x-auto pb-1">
+      <div className="flex border-b border-slate-200 gap-2 sm:gap-6 overflow-x-auto pb-1">
         <button
           type="button"
           onClick={() => setActiveTab('profile')}
           className={`flex items-center gap-2 pb-3 px-2 text-sm font-semibold border-b-2 transition-all duration-200 whitespace-nowrap ${
             activeTab === 'profile'
-              ? 'text-white border-blue-500'
-              : 'text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-700'
+              ? 'text-slate-900 border-blue-500'
+              : 'text-slate-500 border-transparent hover:text-slate-800 hover:border-slate-300'
           }`}
         >
           <User className="w-4 h-4" />
@@ -275,8 +275,8 @@ export const Profile: React.FC = () => {
           onClick={() => setActiveTab('cohorts')}
           className={`flex items-center gap-2 pb-3 px-2 text-sm font-semibold border-b-2 transition-all duration-200 whitespace-nowrap ${
             activeTab === 'cohorts'
-              ? 'text-white border-blue-500'
-              : 'text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-700'
+              ? 'text-slate-900 border-blue-500'
+              : 'text-slate-500 border-transparent hover:text-slate-800 hover:border-slate-300'
           }`}
         >
           <BookOpen className="w-4 h-4" />
@@ -288,8 +288,8 @@ export const Profile: React.FC = () => {
           onClick={() => setActiveTab('certificates')}
           className={`flex items-center gap-2 pb-3 px-2 text-sm font-semibold border-b-2 transition-all duration-200 whitespace-nowrap ${
             activeTab === 'certificates'
-              ? 'text-white border-blue-500'
-              : 'text-slate-400 border-transparent hover:text-slate-200 hover:border-slate-700'
+              ? 'text-slate-900 border-blue-500'
+              : 'text-slate-500 border-transparent hover:text-slate-800 hover:border-slate-300'
           }`}
         >
           <Award className="w-4 h-4" />
@@ -299,25 +299,25 @@ export const Profile: React.FC = () => {
 
       {/* TAB 1: Edit Profile Details */}
       {activeTab === 'profile' && (
-        <div className="bg-navy-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+        <div className="bg-white/60 border border-slate-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
           <div>
-            <h2 className="text-lg font-bold text-white">Personal & Learning Information</h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <h2 className="text-lg font-bold text-slate-900">Personal & Learning Information</h2>
+            <p className="text-xs text-slate-500 mt-1">
               Updates made here are permanently stored in your Supabase database account and synced across your sessions.
             </p>
           </div>
 
           {/* Feedback Banners */}
           {saveSuccess && (
-            <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-700/60 text-emerald-300 text-xs flex items-center gap-2 animate-in fade-in duration-200">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2 animate-in fade-in duration-200">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               <span>Your profile changes have been successfully saved to the database.</span>
             </div>
           )}
 
           {saveError && (
-            <div className="p-4 rounded-xl bg-red-950/40 border border-red-700/60 text-red-300 text-xs flex items-center gap-2 animate-in fade-in duration-200">
-              <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0" />
+            <div className="p-4 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2 animate-in fade-in duration-200">
+              <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0" />
               <span>{saveError}</span>
             </div>
           )}
@@ -326,8 +326,8 @@ export const Profile: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* Full Name */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-blue-400" />
+                <label className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-blue-600" />
                   Full Name
                 </label>
                 <input
@@ -336,32 +336,32 @@ export const Profile: React.FC = () => {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Alex Mercer"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                 />
               </div>
 
               {/* Email Address (Read Only) */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
+                <label className="text-xs font-semibold text-slate-600 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-blue-400" />
+                    <Mail className="w-3.5 h-3.5 text-blue-600" />
                     Email Address
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-mono">Primary ID</span>
+                  <span className="text-[10px] text-emerald-700 font-mono">Primary ID</span>
                 </label>
                 <input
                   type="email"
                   readOnly
                   disabled
                   value={user.email}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-400 cursor-not-allowed select-none font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200 text-sm text-slate-500 cursor-not-allowed select-none font-mono"
                 />
               </div>
 
               {/* Phone Number */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-blue-400" />
+                <label className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-blue-600" />
                   Phone Number
                 </label>
                 <input
@@ -369,23 +369,23 @@ export const Profile: React.FC = () => {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                 />
               </div>
 
               {/* Primary Area of Interest */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+                <label className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-600" />
                   Primary Area of Interest
                 </label>
                 <select
                   value={interest}
                   onChange={(e) => setInterest(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                 >
                   {INTEREST_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt} className="bg-slate-900 text-white">
+                    <option key={opt} value={opt} className="bg-slate-50 text-slate-900">
                       {opt}
                     </option>
                   ))}
@@ -394,8 +394,8 @@ export const Profile: React.FC = () => {
 
               {/* GitHub Profile */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                  <GithubIcon className="w-3.5 h-3.5 text-blue-400" />
+                <label className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                  <GithubIcon className="w-3.5 h-3.5 text-blue-600" />
                   GitHub URL
                 </label>
                 <input
@@ -403,14 +403,14 @@ export const Profile: React.FC = () => {
                   value={githubUrl}
                   onChange={(e) => setGithubUrl(e.target.value)}
                   placeholder="https://github.com/yourusername"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                 />
               </div>
 
               {/* LinkedIn Profile */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                  <LinkedinIcon className="w-3.5 h-3.5 text-blue-400" />
+                <label className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                  <LinkedinIcon className="w-3.5 h-3.5 text-blue-600" />
                   LinkedIn URL
                 </label>
                 <input
@@ -418,15 +418,15 @@ export const Profile: React.FC = () => {
                   value={linkedinUrl}
                   onChange={(e) => setLinkedinUrl(e.target.value)}
                   placeholder="https://linkedin.com/in/yourusername"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
                 />
               </div>
             </div>
 
             {/* Bio / Career Goal */}
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-blue-400" />
+              <label className="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-blue-600" />
                 Bio & Learning Goals
               </label>
               <textarea
@@ -434,7 +434,7 @@ export const Profile: React.FC = () => {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Share your current tech stack, experience, and what you aim to build with Genoid Tech..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50/90 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors"
               />
             </div>
 
@@ -470,14 +470,14 @@ export const Profile: React.FC = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-white">Registered Cohorts & Workshops</h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <h2 className="text-lg font-bold text-slate-900">Registered Cohorts & Workshops</h2>
+              <p className="text-xs text-slate-500 mt-1">
                 All training programs you've enrolled in with {user.email}.
               </p>
             </div>
             <Link
               to="/programs"
-              className="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 font-semibold"
+              className="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-700 font-semibold"
             >
               <span>Browse All Programs</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -485,13 +485,13 @@ export const Profile: React.FC = () => {
           </div>
 
           {userRegistrations.length === 0 ? (
-            <div className="bg-navy-900/50 border border-slate-800 rounded-2xl p-10 text-center space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto">
+            <div className="bg-white/50 border border-slate-200 rounded-2xl p-10 text-center space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-200 text-blue-600 flex items-center justify-center mx-auto">
                 <BookOpen className="w-6 h-6" />
               </div>
               <div className="max-w-md mx-auto space-y-1">
-                <h3 className="text-base font-bold text-white">No Cohorts Yet</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <h3 className="text-base font-bold text-slate-900">No Cohorts Yet</h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
                   You haven't enrolled in any Genoid Tech programs with this email address yet. Register for our upcoming AI or Full-Stack cohorts to accelerate your engineering career.
                 </p>
               </div>
@@ -508,40 +508,40 @@ export const Profile: React.FC = () => {
               {userRegistrations.map((reg) => (
                 <div
                   key={reg.id}
-                  className="rounded-2xl bg-navy-900/70 border border-slate-800 hover:border-slate-700 p-5 space-y-3 transition-colors shadow-lg"
+                  className="rounded-2xl bg-white/70 border border-slate-200 hover:border-slate-300 p-5 space-y-3 transition-colors shadow-lg"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-sm font-bold text-white leading-snug">
+                    <h3 className="text-sm font-bold text-slate-900 leading-snug">
                       {reg.programTitle}
                     </h3>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                         reg.status === 'Approved'
-                          ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                          ? 'bg-emerald-500/10 text-emerald-700 border-emerald-200'
                           : reg.status === 'Contacted'
-                          ? 'bg-blue-500/10 text-blue-400 border-blue-500/30'
-                          : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                          ? 'bg-blue-500/10 text-blue-600 border-blue-200'
+                          : 'bg-amber-500/10 text-amber-700 border-amber-200'
                       }`}
                     >
                       {reg.status}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-400 pt-2 border-t border-slate-800/80">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-slate-500 pt-2 border-t border-slate-200">
                     <div>
                       <span className="text-slate-500">Experience:</span>{' '}
-                      <span className="text-slate-300 font-medium">{reg.experienceLevel}</span>
+                      <span className="text-slate-600 font-medium">{reg.experienceLevel}</span>
                     </div>
                     <div>
                       <span className="text-slate-500">Registered:</span>{' '}
-                      <span className="text-slate-300 font-mono">
+                      <span className="text-slate-600 font-mono">
                         {new Date(reg.createdAt).toLocaleDateString()}
                       </span>
                     </div>
                   </div>
 
                   {reg.notes && (
-                    <p className="text-xs text-slate-400 italic bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                    <p className="text-xs text-slate-500 italic bg-slate-50/60 p-2.5 rounded-lg border border-slate-200">
                       "{reg.notes}"
                     </p>
                   )}
@@ -557,14 +557,14 @@ export const Profile: React.FC = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-bold text-white">Your Earned Credentials</h2>
-              <p className="text-xs text-slate-400 mt-1">
+              <h2 className="text-lg font-bold text-slate-900">Your Earned Credentials</h2>
+              <p className="text-xs text-slate-500 mt-1">
                 Verifiable certificates issued to {user.fullName || user.email}.
               </p>
             </div>
             <Link
               to="/verify"
-              className="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 font-semibold"
+              className="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-700 font-semibold"
             >
               <span>Public Verification Portal</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -572,19 +572,19 @@ export const Profile: React.FC = () => {
           </div>
 
           {userCertificates.length === 0 ? (
-            <div className="bg-navy-900/50 border border-slate-800 rounded-2xl p-10 text-center space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+            <div className="bg-white/50 border border-slate-200 rounded-2xl p-10 text-center space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
                 <Award className="w-6 h-6" />
               </div>
               <div className="max-w-md mx-auto space-y-1">
-                <h3 className="text-base font-bold text-white">No Certificates Issued Yet</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <h3 className="text-base font-bold text-slate-900">No Certificates Issued Yet</h3>
+                <p className="text-xs text-slate-500 leading-relaxed">
                   Upon finishing your capstone projects in any of our technical programs, official cryptographic certificates are minted and linked to your student profile.
                 </p>
               </div>
               <Link
                 to="/verify"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors"
               >
                 <span>Verify An Existing Certificate</span>
                 <ArrowRight className="w-4 h-4" />
@@ -595,16 +595,16 @@ export const Profile: React.FC = () => {
               {userCertificates.map((cert) => (
                 <div
                   key={cert.id}
-                  className="rounded-2xl bg-navy-900/70 border border-slate-800 hover:border-slate-700 p-5 space-y-3 transition-colors shadow-lg"
+                  className="rounded-2xl bg-white/70 border border-slate-200 hover:border-slate-300 p-5 space-y-3 transition-colors shadow-lg"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-sm font-bold text-white leading-snug">
+                      <h3 className="text-sm font-bold text-slate-900 leading-snug">
                         {cert.programName}
                       </h3>
-                      <p className="text-xs font-mono text-blue-400 mt-0.5">ID: {cert.certificateId}</p>
+                      <p className="text-xs font-mono text-blue-600 mt-0.5">ID: {cert.certificateId}</p>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 border border-emerald-200">
                       {cert.status}
                     </span>
                   </div>
@@ -613,18 +613,18 @@ export const Profile: React.FC = () => {
                     {cert.skillsCovered.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-medium text-slate-300"
+                        className="px-2 py-0.5 rounded-md bg-slate-100 text-[10px] font-medium text-slate-600"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800/80">
+                  <div className="flex items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-200">
                     <span>Issued: {cert.issueDate}</span>
                     <Link
                       to={`/verify?id=${cert.certificateId}`}
-                      className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-semibold"
+                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-700 font-semibold"
                     >
                       <span>Verify Credential</span>
                       <ExternalLink className="w-3 h-3" />

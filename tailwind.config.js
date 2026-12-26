@@ -17,16 +17,16 @@ export default {
           600: '#26375E',
         },
         electric: {
-          400: '#38BDF8',
+          400: '#2563EB',
           500: '#0066FF',
           600: '#0052CC',
-          glow: 'rgba(0, 102, 255, 0.25)',
+          glow: 'rgba(0, 102, 255, 0.14)',
         },
         emerald: {
-          400: '#34D399',
+          400: '#059669',
           500: '#10B981',
-          600: '#059669',
-          glow: 'rgba(16, 185, 129, 0.2)',
+          600: '#047857',
+          glow: 'rgba(16, 185, 129, 0.14)',
         }
       },
       fontFamily: {
@@ -34,12 +34,13 @@ export default {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'hero-pattern': 'radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.15) 0%, rgba(10, 14, 26, 0) 70%)',
+        'hero-pattern': 'radial-gradient(circle at 50% 0%, rgba(0, 102, 255, 0.08) 0%, rgba(255, 255, 255, 0) 70%)',
       },
       boxShadow: {
-        'glow-blue': '0 0 25px -5px rgba(0, 102, 255, 0.3)',
-        'glow-emerald': '0 0 25px -5px rgba(16, 185, 129, 0.3)',
-        'card-hover': '0 10px 30px -10px rgba(0, 102, 255, 0.2)',
+        'glow-blue': '0 10px 30px -10px rgba(0, 102, 255, 0.22)',
+        'glow-emerald': '0 10px 30px -10px rgba(16, 185, 129, 0.22)',
+        'card-hover': '0 14px 36px -12px rgba(15, 23, 42, 0.12)',
+        'card-soft': '0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px -8px rgba(15, 23, 42, 0.06)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

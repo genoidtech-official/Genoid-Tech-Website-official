@@ -19,21 +19,21 @@ export const About: React.FC = () => {
       title: 'Web Solutions',
       description: 'Professional websites and web applications that build your online presence and drive growth.',
       icon: Globe,
-      color: 'bg-blue-500/10 border-blue-500/30 text-blue-400',
+      color: 'bg-blue-500/10 border-blue-500/30 text-blue-600',
       hoverBorder: 'group-hover:border-blue-500/50',
     },
     {
       title: 'Mobile Applications',
       description: 'Custom mobile apps for iOS and Android that deliver seamless and engaging user experiences.',
       icon: Smartphone,
-      color: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
+      color: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600',
       hoverBorder: 'group-hover:border-emerald-500/50',
     },
     {
       title: 'Custom Software',
       description: 'Tailored software solutions to streamline your operations and meet unique business needs.',
       icon: Code2,
-      color: 'bg-sky-500/10 border-sky-500/30 text-sky-400',
+      color: 'bg-sky-500/10 border-sky-500/30 text-sky-600',
       hoverBorder: 'group-hover:border-sky-500/50',
     },
     {
@@ -47,14 +47,14 @@ export const About: React.FC = () => {
       title: 'Learning & Skill Development',
       description: 'Practical learning and industry-oriented training to build future-ready skills and career growth.',
       icon: GraduationCap,
-      color: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
+      color: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600',
       hoverBorder: 'group-hover:border-emerald-500/50',
     },
     {
       title: 'Business Growth',
       description: 'Technology-driven solutions that improve efficiency, solve real-world problems and accelerate your success.',
       icon: TrendingUp,
-      color: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400',
+      color: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-600',
       hoverBorder: 'group-hover:border-cyan-500/50',
     },
   ]
@@ -64,22 +64,22 @@ export const About: React.FC = () => {
     {
       title: 'Trusted Globally',
       icon: Shield,
-      color: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
+      color: 'text-blue-600 bg-blue-500/10 border-blue-500/30',
     },
     {
       title: 'Innovative Solutions',
       icon: Lightbulb,
-      color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+      color: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/30',
     },
     {
       title: 'AI for a Better Tomorrow',
       icon: Brain,
-      color: 'text-sky-400 bg-sky-500/10 border-sky-500/30',
+      color: 'text-sky-600 bg-sky-500/10 border-sky-500/30',
     },
     {
       title: 'Education for All',
       icon: Users,
-      color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+      color: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/30',
     },
   ]
 
@@ -88,25 +88,25 @@ export const About: React.FC = () => {
       
       {/* Top Header Banner */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900 border border-slate-700/80 shadow-inner mb-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-300 shadow-inner mb-4">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-mono tracking-wider font-semibold text-slate-300 uppercase">
+          <span className="text-xs font-mono tracking-wider font-semibold text-slate-600 uppercase">
             About Genoid Tech
           </span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
           Innovating Today for a{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-600">
             Smarter Future
           </span>
         </h1>
-        <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+        <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
           {BRAND.description}
         </p>
       </div>
 
       {/* 1. OUR MISSION CONTAINER */}
-      <div className="rounded-3xl bg-gradient-to-b from-navy-900/90 to-navy-950/90 border border-slate-800/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden backdrop-blur-md shadow-2xl">
+      <div className="rounded-3xl bg-gradient-to-b from-white to-slate-50 border border-slate-200 p-6 sm:p-10 lg:p-12 relative overflow-hidden backdrop-blur-md shadow-lg shadow-slate-900/5">
         {/* Subtle decorative grid dots on top right */}
         <div className="absolute top-6 right-6 grid grid-cols-5 gap-1.5 opacity-20 pointer-events-none">
           {[...Array(25)].map((_, i) => (
@@ -119,19 +119,19 @@ export const About: React.FC = () => {
 
         {/* Mission Header */}
         <div className="max-w-4xl mb-8 sm:mb-10 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono font-semibold tracking-wider uppercase text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 mb-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono font-semibold tracking-wider uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 mb-3.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>OUR MISSION</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
             Turning Ideas Into{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-600">
               Digital Success
             </span>
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal">
             To deliver innovative, reliable, and scalable IT solutions that help businesses transform their ideas into powerful digital experiences. We specialize in designing and developing professional websites, web applications, mobile applications, customized software, and AI-powered solutions that solve real-world problems, improve business efficiency, and accelerate digital growth. Alongside our technology services, we empower individuals through practical learning and industry-oriented skill development.
           </p>
         </div>
@@ -143,18 +143,18 @@ export const About: React.FC = () => {
             return (
               <div
                 key={idx}
-                className={`group rounded-2xl bg-navy-950/70 border border-slate-800/80 p-5 hover:bg-navy-850/80 transition-all duration-300 hover:shadow-card-hover flex flex-col justify-between ${card.hoverBorder}`}
+                className={`group rounded-2xl bg-slate-50/70 border border-slate-200 p-5 hover:bg-slate-50/80 transition-all duration-300 hover:shadow-card-hover flex flex-col justify-between ${card.hoverBorder}`}
               >
                 <div>
                   <div className={`w-11 h-11 rounded-xl border flex items-center justify-center mb-4 transition-transform group-hover:scale-110 duration-300 ${card.color}`}>
                     <Icon className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-sm font-bold text-white mb-2 leading-snug group-hover:text-electric-400 transition-colors">
+                  <h3 className="text-sm font-bold text-slate-900 mb-2 leading-snug group-hover:text-blue-600 transition-colors">
                     {card.title}
                   </h3>
 
-                  <p className="text-[12px] text-slate-400 leading-relaxed">
+                  <p className="text-[12px] text-slate-500 leading-relaxed">
                     {card.description}
                   </p>
                 </div>
@@ -165,7 +165,7 @@ export const About: React.FC = () => {
       </div>
 
       {/* 2. OUR VISION CONTAINER */}
-      <div className="rounded-3xl bg-gradient-to-b from-navy-900/90 to-navy-950/90 border border-slate-800/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden backdrop-blur-md shadow-2xl">
+      <div className="rounded-3xl bg-gradient-to-b from-white to-slate-50 border border-slate-200 p-6 sm:p-10 lg:p-12 relative overflow-hidden backdrop-blur-md shadow-lg shadow-slate-900/5">
         {/* Subtle background glow */}
         <div className="absolute top-0 left-0 w-80 h-80 bg-emerald-500/5 blur-[100px] pointer-events-none" />
 
@@ -174,25 +174,25 @@ export const About: React.FC = () => {
           {/* Left Column: Vision Details & 4 Highlights */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono font-semibold tracking-wider uppercase text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 mb-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-mono font-semibold tracking-wider uppercase text-emerald-700 bg-emerald-50 border border-emerald-200 mb-3.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>OUR VISION</span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
                 Building a Smarter{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-600">
                   Digital Future
                 </span>
               </h2>
 
-              <p className="text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-normal">
                 To become a trusted and globally recognized IT solutions company, known for building innovative digital products, delivering impactful software solutions, and helping businesses of all sizes succeed through technology. We aspire to shape the future through artificial intelligence, continuous innovation, and technology-driven education.
               </p>
             </div>
 
             {/* 4 Pillars Horizontal Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-800/80">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-slate-200">
               {visionPillars.map((item, idx) => {
                 const Icon = item.icon
                 return (
@@ -200,7 +200,7 @@ export const About: React.FC = () => {
                     <div className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 ${item.color}`}>
                       <Icon className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-semibold text-slate-200 leading-snug">
+                    <span className="text-xs font-semibold text-slate-800 leading-snug">
                       {item.title}
                     </span>
                   </div>
@@ -211,17 +211,17 @@ export const About: React.FC = () => {
 
           {/* Right Column: Visual Showcase Box with Globe Arc */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-gradient-to-b from-navy-950/95 via-navy-900 to-navy-950 border border-slate-800 hover:border-slate-700/80 p-6 sm:p-8 text-center relative overflow-hidden shadow-2xl flex flex-col justify-between min-h-[340px] group transition-all duration-300">
+            <div className="rounded-2xl bg-gradient-to-b from-slate-50 via-white to-slate-50 border border-slate-200 hover:border-slate-300 p-6 sm:p-8 text-center relative overflow-hidden shadow-lg shadow-slate-900/5 flex flex-col justify-between min-h-[340px] group transition-all duration-300">
               
               {/* Brand Monogram & Title */}
               <div className="relative z-10 pt-2">
-                <div className="relative inline-flex items-center justify-center w-12 h-12 rounded-xl bg-navy-900 border border-slate-700/80 shadow-lg mx-auto mb-2 group-hover:border-electric-500/50 transition-colors">
-                  <span className="font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-tr from-blue-400 via-sky-300 to-emerald-400 text-base">
+                <div className="relative inline-flex items-center justify-center w-12 h-12 rounded-xl bg-white border border-slate-300 shadow-lg mx-auto mb-2 group-hover:border-electric-500/50 transition-colors">
+                  <span className="font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-tr from-blue-700 via-blue-600 to-emerald-600 text-base">
                     GT
                   </span>
-                  <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-navy-950 animate-pulse" />
+                  <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse" />
                 </div>
-                <div className="text-sm font-bold text-white tracking-wide">
+                <div className="text-sm font-bold text-slate-900 tracking-wide">
                   <span>GENOID</span>{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-blue-500">
                     TECH
@@ -231,14 +231,14 @@ export const About: React.FC = () => {
 
               {/* Quote */}
               <div className="relative z-10 my-auto py-4">
-                <p className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
-                  <span className="text-emerald-400 text-2xl font-serif mr-1">“</span>
+                <p className="text-lg sm:text-xl font-bold tracking-tight text-slate-900 leading-snug">
+                  <span className="text-emerald-700 text-2xl font-serif mr-1">“</span>
                   <span>Innovate Today,</span><br />
-                  <span className="text-slate-100">Build a </span>
+                  <span className="text-slate-900">Build a </span>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">
                     Better Tomorrow
                   </span>
-                  <span className="text-emerald-400 text-2xl font-serif ml-1">”</span>
+                  <span className="text-emerald-700 text-2xl font-serif ml-1">”</span>
                 </p>
               </div>
 

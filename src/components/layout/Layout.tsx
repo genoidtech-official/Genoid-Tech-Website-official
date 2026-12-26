@@ -17,7 +17,7 @@ const ScrollToTop = () => {
 
 export const Layout: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-navy-950 text-slate-100 relative selection:bg-electric-500/30 selection:text-electric-400">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 relative selection:bg-electric-500/30 selection:text-blue-600">
       <ScrollToTop />
       <TechBackground />
       <Navbar />

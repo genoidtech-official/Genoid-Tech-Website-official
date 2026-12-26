@@ -83,31 +83,31 @@ export const Programs: React.FC = () => {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <span className="text-xs uppercase font-mono tracking-widest text-electric-400 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-500/20">
+        <span className="text-xs uppercase font-mono tracking-widest text-blue-600 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-200">
           Cohort Programs & Workshops
         </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-4 mb-4">
           Master Practical Technology Skills
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
           Explore structured cohorts, weekend intensives, and hands-on workshops in AI, Python, Automation, and Web Development.
         </p>
       </div>
 
       {/* Search and Filters Bar */}
-      <div className="p-6 rounded-2xl bg-navy-900/60 border border-slate-800 backdrop-blur-sm space-y-6">
+      <div className="p-6 rounded-2xl bg-white/60 border border-slate-200 backdrop-blur-sm space-y-6">
         
         {/* Top Search Input & Quick Topic Pills */}
         <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
           {/* Search Box */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search programs by title, technology, or topic..."
               value={searchQuery}
               onChange={(e) => setFilter('q', e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
             />
           </div>
 
@@ -115,7 +115,7 @@ export const Programs: React.FC = () => {
           {(topicFilter !== 'All' || levelFilter !== 'All' || modeFilter !== 'All' || priceFilter !== 'All' || searchQuery) && (
             <button
               onClick={resetFilters}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -125,7 +125,7 @@ export const Programs: React.FC = () => {
 
         {/* Topics Row */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          <span className="text-xs font-mono text-slate-400 whitespace-nowrap mr-2">Topic:</span>
+          <span className="text-xs font-mono text-slate-500 whitespace-nowrap mr-2">Topic:</span>
           {topics.map((t) => (
             <button
               key={t}
@@ -133,7 +133,7 @@ export const Programs: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
                 topicFilter === t
                   ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30 font-semibold'
-                  : 'bg-navy-950/80 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700'
+                  : 'bg-slate-50/80 text-slate-500 hover:text-slate-900 border border-slate-200 hover:border-slate-300'
               }`}
             >
               {t}
@@ -142,16 +142,16 @@ export const Programs: React.FC = () => {
         </div>
 
         {/* Dropdowns Row: Level, Delivery Mode, Price */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-800/60">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-200">
           {/* Level Filter */}
           <div>
-            <label className="block text-[11px] uppercase tracking-wider font-mono text-slate-400 mb-1.5">
+            <label className="block text-[11px] uppercase tracking-wider font-mono text-slate-500 mb-1.5">
               Experience Level
             </label>
             <select
               value={levelFilter}
               onChange={(e) => setFilter('level', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 text-slate-200 text-xs transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 text-slate-800 text-xs transition-colors"
             >
               <option value="All">All Experience Levels</option>
               <option value="Beginner">Beginner</option>
@@ -163,13 +163,13 @@ export const Programs: React.FC = () => {
 
           {/* Delivery Mode Filter */}
           <div>
-            <label className="block text-[11px] uppercase tracking-wider font-mono text-slate-400 mb-1.5">
+            <label className="block text-[11px] uppercase tracking-wider font-mono text-slate-500 mb-1.5">
               Delivery Mode
             </label>
             <select
               value={modeFilter}
               onChange={(e) => setFilter('mode', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 text-slate-200 text-xs transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 text-slate-800 text-xs transition-colors"
             >
               <option value="All">All Delivery Modes</option>
               <option value="Online Live">Online Live Cohort</option>
@@ -181,13 +181,13 @@ export const Programs: React.FC = () => {
 
           {/* Pricing Filter */}
           <div>
-            <label className="block text-[11px] uppercase tracking-wider font-mono text-slate-400 mb-1.5">
+            <label className="block text-[11px] uppercase tracking-wider font-mono text-slate-500 mb-1.5">
               Pricing
             </label>
             <select
               value={priceFilter}
               onChange={(e) => setFilter('price', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 text-slate-200 text-xs transition-colors"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 text-slate-800 text-xs transition-colors"
             >
               <option value="All">All Pricing (Free & Paid)</option>
               <option value="Free">Free Workshops</option>
@@ -198,12 +198,12 @@ export const Programs: React.FC = () => {
       </div>
 
       {/* Results Count & Sample Notice */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
         <div>
-          Showing <span className="text-white font-mono font-semibold">{filteredPrograms.length}</span> programs matching criteria
+          Showing <span className="text-slate-900 font-mono font-semibold">{filteredPrograms.length}</span> programs matching criteria
         </div>
         {filteredPrograms.some(p => p.isSampleData) && (
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/20 text-amber-300/90 text-[11px] font-mono">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-200 text-amber-700 text-[11px] font-mono">
             <span>Notice: Program offerings shown are sample curriculum schedules.</span>
           </div>
         )}
@@ -224,10 +224,10 @@ export const Programs: React.FC = () => {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 px-4 rounded-2xl bg-navy-900/40 border border-slate-800">
-          <BookOpen className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-          <h3 className="text-lg font-bold text-white mb-2">No matching programs found</h3>
-          <p className="text-sm text-slate-400 max-w-sm mx-auto mb-6">
+        <div className="text-center py-16 px-4 rounded-2xl bg-white/40 border border-slate-200">
+          <BookOpen className="w-12 h-12 text-slate-400 mx-auto mb-4" />
+          <h3 className="text-lg font-bold text-slate-900 mb-2">No matching programs found</h3>
+          <p className="text-sm text-slate-500 max-w-sm mx-auto mb-6">
             We couldn't find any learning programs that matched your current search filters.
           </p>
           <button

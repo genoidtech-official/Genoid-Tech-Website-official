@@ -26,8 +26,8 @@ export const ResourceDetail: React.FC = () => {
   if (!article) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
-        <h2 className="text-2xl font-bold text-white mb-4">Article Not Found</h2>
-        <p className="text-slate-400 mb-8">The requested article could not be found or has been moved.</p>
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Article Not Found</h2>
+        <p className="text-slate-500 mb-8">The requested article could not be found or has been moved.</p>
         <Link
           to="/resources"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-colors"
@@ -70,7 +70,7 @@ export const ResourceDetail: React.FC = () => {
       <div>
         <button
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 hover:text-slate-900 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Resources</span>
@@ -78,46 +78,46 @@ export const ResourceDetail: React.FC = () => {
       </div>
 
       {/* Article Header */}
-      <div className="space-y-4 border-b border-slate-800 pb-8">
+      <div className="space-y-4 border-b border-slate-200 pb-8">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono font-medium px-3 py-1 rounded-md bg-blue-500/10 text-electric-400 border border-blue-500/20">
+          <span className="text-xs font-mono font-medium px-3 py-1 rounded-md bg-blue-500/10 text-blue-600 border border-blue-200">
             {article.category}
           </span>
-          <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
+          <span className="text-xs font-mono text-slate-500 flex items-center gap-1">
             <Clock className="w-3.5 h-3.5" />
             {article.readTime}
           </span>
-          <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
+          <span className="text-xs font-mono text-slate-500 flex items-center gap-1">
             <Calendar className="w-3.5 h-3.5" />
             {formatDate(article.publishedAt)}
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
           {article.title}
         </h1>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 text-xs text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300">
+            <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-600">
               <User className="w-3.5 h-3.5" />
             </div>
-            <span>Written by <strong className="text-white">{article.author}</strong></span>
+            <span>Written by <strong className="text-slate-900">{article.author}</strong></span>
           </div>
 
           {/* Social Share Buttons */}
           <div className="flex items-center gap-2">
             <button
               onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 border border-slate-700 hover:border-slate-600 text-slate-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-slate-300 text-slate-600 hover:text-slate-900 transition-colors"
             >
-              {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
+              {copied ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Share2 className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied' : 'Copy Link'}</span>
             </button>
 
             <button
               onClick={shareToWhatsApp}
-              className="px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-800/40 hover:border-emerald-700 text-emerald-400 hover:text-emerald-300 transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 hover:border-emerald-200 text-emerald-700 hover:text-emerald-700 transition-colors"
               title="Share on WhatsApp"
             >
               <MessageSquare className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export const ResourceDetail: React.FC = () => {
 
             <button
               onClick={shareToLinkedIn}
-              className="px-3 py-1.5 rounded-lg bg-blue-950/40 border border-blue-800/40 hover:border-blue-700 text-blue-400 hover:text-blue-300 transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 hover:border-blue-200 text-blue-600 hover:text-blue-700 transition-colors"
               title="Share on LinkedIn"
             >
               Share
@@ -135,8 +135,8 @@ export const ResourceDetail: React.FC = () => {
       </div>
 
       {/* Article Markdown Body */}
-      <article className="prose prose-invert prose-blue max-w-none space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
-        <p className="text-lg sm:text-xl text-slate-200 font-medium leading-relaxed italic border-l-2 border-electric-500 pl-4 py-1">
+      <article className="prose prose-invert prose-blue max-w-none space-y-6 text-slate-600 leading-relaxed text-base sm:text-lg">
+        <p className="text-lg sm:text-xl text-slate-800 font-medium leading-relaxed italic border-l-2 border-electric-500 pl-4 py-1">
           {article.excerpt}
         </p>
 
@@ -146,13 +146,13 @@ export const ResourceDetail: React.FC = () => {
       </article>
 
       {/* Tags */}
-      <div className="pt-6 border-t border-slate-800 flex flex-wrap items-center gap-2">
+      <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center gap-2">
         <Tag className="w-4 h-4 text-slate-500" />
-        <span className="text-xs font-mono text-slate-400 mr-2">Tags:</span>
+        <span className="text-xs font-mono text-slate-500 mr-2">Tags:</span>
         {article.tags.map((tag) => (
           <span
             key={tag}
-            className="text-xs font-mono px-2.5 py-1 rounded bg-navy-900 text-slate-300 border border-slate-800"
+            className="text-xs font-mono px-2.5 py-1 rounded bg-white text-slate-600 border border-slate-200"
           >
             #{tag}
           </span>
@@ -161,24 +161,24 @@ export const ResourceDetail: React.FC = () => {
 
       {/* Related Articles */}
       {related.length > 0 && (
-        <div className="pt-10 border-t border-slate-800 space-y-6">
-          <h3 className="text-xl font-bold text-white">Recommended Reading</h3>
+        <div className="pt-10 border-t border-slate-200 space-y-6">
+          <h3 className="text-xl font-bold text-slate-900">Recommended Reading</h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {related.map((rel) => (
               <Link
                 key={rel.id}
                 to={`/resources/${rel.slug}`}
-                className="p-5 rounded-2xl bg-navy-900/60 border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-white/60 border border-slate-200 hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-[11px] font-mono text-electric-400 block mb-2">
+                  <span className="text-[11px] font-mono text-blue-600 block mb-2">
                     {rel.category}
                   </span>
-                  <h4 className="text-sm font-bold text-white hover:text-electric-400 transition-colors line-clamp-2 mb-2">
+                  <h4 className="text-sm font-bold text-slate-900 hover:text-blue-600 transition-colors line-clamp-2 mb-2">
                     {rel.title}
                   </h4>
                 </div>
-                <span className="text-xs text-electric-400 font-mono mt-4 flex items-center justify-end gap-1">
+                <span className="text-xs text-blue-600 font-mono mt-4 flex items-center justify-end gap-1">
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>

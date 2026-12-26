@@ -34,8 +34,8 @@ export const ProgramDetail: React.FC = () => {
   if (!program) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
-        <h2 className="text-2xl font-bold text-white mb-4">Program Not Found</h2>
-        <p className="text-slate-400 mb-8">The requested learning program could not be located or has been archived.</p>
+        <h2 className="text-2xl font-bold text-slate-900 mb-4">Program Not Found</h2>
+        <p className="text-slate-500 mb-8">The requested learning program could not be located or has been archived.</p>
         <Link
           to="/programs"
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition-colors"
@@ -69,7 +69,7 @@ export const ProgramDetail: React.FC = () => {
       <div>
         <button
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 hover:text-slate-900 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Programs</span>
@@ -80,53 +80,53 @@ export const ProgramDetail: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
         <div className="lg:col-span-2 space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-medium px-3 py-1 rounded-md bg-blue-500/10 text-electric-400 border border-blue-500/20">
+            <span className="text-xs font-mono font-medium px-3 py-1 rounded-md bg-blue-500/10 text-blue-600 border border-blue-200">
               {program.topic}
             </span>
-            <span className="text-xs font-mono px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700/60">
+            <span className="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-600 border border-slate-300">
               {program.level}
             </span>
             {program.isSampleData && (
-              <span className="text-xs font-mono text-amber-400 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30">
+              <span className="text-xs font-mono text-amber-700 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-200">
                 Sample Cohort Offering
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
             {program.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
             {program.fullDescription}
           </p>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-t border-b border-slate-800/80 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-t border-b border-slate-200 text-xs">
             <div>
-              <span className="text-slate-400 block mb-1">Duration</span>
-              <span className="font-semibold text-white flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-slate-400" />
+              <span className="text-slate-500 block mb-1">Duration</span>
+              <span className="font-semibold text-slate-900 flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-slate-500" />
                 {program.duration}
               </span>
             </div>
             <div>
-              <span className="text-slate-400 block mb-1">Delivery</span>
-              <span className="font-semibold text-white flex items-center gap-1.5">
-                <Laptop className="w-4 h-4 text-slate-400" />
+              <span className="text-slate-500 block mb-1">Delivery</span>
+              <span className="font-semibold text-slate-900 flex items-center gap-1.5">
+                <Laptop className="w-4 h-4 text-slate-500" />
                 {program.deliveryMode}
               </span>
             </div>
             <div>
-              <span className="text-slate-400 block mb-1">Language</span>
-              <span className="font-semibold text-white flex items-center gap-1.5">
-                <Globe className="w-4 h-4 text-slate-400" />
+              <span className="text-slate-500 block mb-1">Language</span>
+              <span className="font-semibold text-slate-900 flex items-center gap-1.5">
+                <Globe className="w-4 h-4 text-slate-500" />
                 {program.language}
               </span>
             </div>
             <div>
-              <span className="text-slate-400 block mb-1">Status</span>
-              <span className="font-semibold text-emerald-400 flex items-center gap-1.5">
+              <span className="text-slate-500 block mb-1">Status</span>
+              <span className="font-semibold text-emerald-700 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 {program.status}
               </span>
@@ -135,42 +135,42 @@ export const ProgramDetail: React.FC = () => {
         </div>
 
         {/* Sticky Enrollment Card */}
-        <div className="lg:col-span-1 p-6 sm:p-8 rounded-2xl bg-navy-900/90 border border-slate-700/80 shadow-2xl backdrop-blur-md space-y-6">
+        <div className="lg:col-span-1 p-6 sm:p-8 rounded-2xl bg-white/90 border border-slate-300 shadow-lg shadow-slate-900/5 backdrop-blur-md space-y-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-500 block mb-2">
               Program Fee
             </span>
             {isFree ? (
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold text-emerald-400 font-mono">100% Free</span>
+                <span className="text-3xl font-extrabold text-emerald-700 font-mono">100% Free</span>
               </div>
             ) : program.buddyPrice !== undefined && program.buddyPrice > 0 ? (
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-navy-950/70 border border-slate-800">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-0.5">
+                <div className="p-3 rounded-xl bg-slate-50/70 border border-slate-200">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block mb-0.5">
                     1 Person
                   </span>
-                  <span className="text-2xl font-extrabold text-white font-mono">
+                  <span className="text-2xl font-extrabold text-slate-900 font-mono">
                     ₹{program.price.toLocaleString('en-IN')}
                   </span>
                 </div>
-                <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 block mb-0.5">
+                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 block mb-0.5">
                     Buddy Offer
                   </span>
-                  <span className="text-2xl font-extrabold text-emerald-400 font-mono">
+                  <span className="text-2xl font-extrabold text-emerald-700 font-mono">
                     ₹{program.buddyPrice.toLocaleString('en-IN')}
                   </span>
                 </div>
               </div>
             ) : (
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold text-white font-mono">
+                <span className="text-3xl font-extrabold text-slate-900 font-mono">
                   ₹{program.price.toLocaleString('en-IN')}
                 </span>
               </div>
             )}
-            <p className="text-xs text-slate-400 mt-2">Includes live mentorship, assignments, and verifiable certificate.</p>
+            <p className="text-xs text-slate-500 mt-2">Includes live mentorship, assignments, and verifiable certificate.</p>
           </div>
 
           <div className="space-y-3">
@@ -183,32 +183,32 @@ export const ProgramDetail: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
-              <div className="p-3.5 rounded-xl text-center bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300">
-                <span className="font-semibold text-slate-200 block mb-0.5">Cohort Concluded</span>
+              <div className="p-3.5 rounded-xl text-center bg-slate-100/80 border border-slate-300 text-xs text-slate-600">
+                <span className="font-semibold text-slate-800 block mb-0.5">Cohort Concluded</span>
                 <span>Registration is closed for this batch</span>
               </div>
             )}
 
             <button
               onClick={handleShare}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>{copied ? 'Link Copied to Clipboard!' : 'Share Program'}</span>
             </button>
           </div>
 
-          <div className="pt-4 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-300">
+          <div className="pt-4 border-t border-slate-200 space-y-2.5 text-xs text-slate-600">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               <span>Verified Certificate with Unique Credential ID</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               <span>Access to Genoid Tech developer community</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
               <span>Full source code & architecture templates</span>
             </div>
           </div>
@@ -218,13 +218,13 @@ export const ProgramDetail: React.FC = () => {
       {/* Curriculum Breakdown */}
       <div className="space-y-6 pt-6">
         <div className="max-w-2xl">
-          <span className="text-xs uppercase font-mono tracking-widest text-electric-400 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-500/20">
+          <span className="text-xs uppercase font-mono tracking-widest text-blue-600 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-200">
             Syllabus
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3 mb-2">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3 mb-2">
             Detailed Curriculum Modules
           </h2>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-500">
             Built from scratch to prioritize implementation and deployment rather than passive reading.
           </p>
         </div>
@@ -233,18 +233,18 @@ export const ProgramDetail: React.FC = () => {
           {program.curriculum.map((mod, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-navy-900/50 border border-slate-800 hover:border-slate-700/80 transition-colors"
+              className="p-6 rounded-2xl bg-white/50 border border-slate-200 hover:border-slate-300 transition-colors"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-mono font-semibold text-emerald-400 px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 self-start">
+                <span className="text-xs font-mono font-semibold text-emerald-700 px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-200 self-start">
                   {mod.week}
                 </span>
-                <h3 className="text-lg font-bold text-white flex-1 sm:ml-4">
+                <h3 className="text-lg font-bold text-slate-900 flex-1 sm:ml-4">
                   {mod.title}
                 </h3>
               </div>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs sm:text-sm text-slate-300">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs sm:text-sm text-slate-600">
                 {mod.topics.map((t, tIdx) => (
                   <li key={tIdx} className="flex items-start gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-electric-400 mt-2 flex-shrink-0" />
@@ -260,15 +260,15 @@ export const ProgramDetail: React.FC = () => {
       {/* Learning Outcomes & Prerequisites */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
         {/* Learning Outcomes */}
-        <div className="p-7 sm:p-8 rounded-2xl bg-navy-900/40 border border-slate-800 space-y-4">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-emerald-400" />
+        <div className="p-7 sm:p-8 rounded-2xl bg-white/40 border border-slate-200 space-y-4">
+          <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-emerald-700" />
             <span>What You Will Build & Learn</span>
           </h3>
-          <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-600">
             {program.learningOutcomes.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-700 mt-0.5 flex-shrink-0" />
                 <span>{item}</span>
               </li>
             ))}
@@ -276,12 +276,12 @@ export const ProgramDetail: React.FC = () => {
         </div>
 
         {/* Prerequisites */}
-        <div className="p-7 sm:p-8 rounded-2xl bg-navy-900/40 border border-slate-800 space-y-4">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-blue-400" />
+        <div className="p-7 sm:p-8 rounded-2xl bg-white/40 border border-slate-200 space-y-4">
+          <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-blue-600" />
             <span>Prerequisites</span>
           </h3>
-          <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
+          <ul className="space-y-3 text-xs sm:text-sm text-slate-600">
             {program.prerequisites.map((req, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 flex-shrink-0" />
@@ -296,10 +296,10 @@ export const ProgramDetail: React.FC = () => {
       {program.faqs && program.faqs.length > 0 && (
         <div className="space-y-6 pt-6">
           <div className="max-w-2xl">
-            <span className="text-xs uppercase font-mono tracking-widest text-emerald-400 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20">
+            <span className="text-xs uppercase font-mono tracking-widest text-emerald-700 px-3 py-1 rounded-md bg-emerald-500/10 border border-emerald-200">
               Answers
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-3 mb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-3 mb-2">
               Frequently Asked Questions
             </h2>
           </div>
@@ -310,17 +310,17 @@ export const ProgramDetail: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl bg-navy-900/60 border border-slate-800 overflow-hidden"
+                  className="rounded-2xl bg-white/60 border border-slate-200 overflow-hidden"
                 >
                   <button
                     onClick={() => toggleFaq(idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white hover:text-electric-400 transition-colors"
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors"
                   >
                     <span>{faq.question}</span>
                     {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-500 leading-relaxed border-t border-slate-200 pt-3">
                       {faq.answer}
                     </div>
                   )}
@@ -333,11 +333,11 @@ export const ProgramDetail: React.FC = () => {
 
       {/* Bottom Registration Card */}
       {isUpcomingOrEnrolling ? (
-        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-navy-900 via-blue-950/40 to-navy-900 border border-blue-500/30 text-center space-y-4">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white">
+        <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-white via-blue-950/40 to-white border border-blue-200 text-center space-y-4">
+          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Ready to join {program.title}?
           </h3>
-          <p className="text-sm text-slate-300 max-w-lg mx-auto">
+          <p className="text-sm text-slate-600 max-w-lg mx-auto">
             Reserve your place or reach out directly to the admissions team with any syllabus questions.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">
@@ -350,11 +350,11 @@ export const ProgramDetail: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="p-8 sm:p-12 rounded-3xl bg-navy-900/60 border border-slate-800 text-center space-y-4">
-          <h3 className="text-2xl sm:text-3xl font-bold text-white">
+        <div className="p-8 sm:p-12 rounded-3xl bg-white/60 border border-slate-200 text-center space-y-4">
+          <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
             Looking for Active Cohorts?
           </h3>
-          <p className="text-sm text-slate-300 max-w-lg mx-auto">
+          <p className="text-sm text-slate-600 max-w-lg mx-auto">
             This cohort has concluded. Explore our programs catalog to discover upcoming cohorts and hands-on workshops.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">

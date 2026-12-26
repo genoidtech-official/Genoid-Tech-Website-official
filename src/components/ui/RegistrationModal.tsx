@@ -88,12 +88,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-navy-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8">
+      <div className="relative w-full max-w-lg bg-white border border-slate-300 rounded-2xl shadow-lg shadow-slate-900/5 overflow-hidden p-6 sm:p-8">
         
         {/* Close Button */}
         <button
           onClick={handleReset}
-          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -101,12 +101,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
         {isSuccess ? (
           <div className="text-center py-6 space-y-4">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-700">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-bold text-white">Application Received!</h3>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
-              You have successfully registered interest for <span className="text-white font-medium">{program.title}</span>. Our admissions team will reach out to you at <span className="text-emerald-400 font-mono">{email}</span> with cohort details.
+            <h3 className="text-xl font-bold text-slate-900">Application Received!</h3>
+            <p className="text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
+              You have successfully registered interest for <span className="text-slate-900 font-medium">{program.title}</span>. Our admissions team will reach out to you at <span className="text-emerald-700 font-mono">{email}</span> with cohort details.
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">
@@ -122,7 +122,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
               <button
                 onClick={handleReset}
-                className="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors"
+                className="px-5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors"
               >
                 Done
               </button>
@@ -131,23 +131,23 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         ) : (
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs uppercase font-mono tracking-wider text-electric-400 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">
+              <span className="text-xs uppercase font-mono tracking-wider text-blue-600 px-2 py-0.5 rounded bg-blue-500/10 border border-blue-200">
                 Cohort Registration
               </span>
               {program.isSampleData && (
-                <span className="text-[10px] font-mono text-amber-400 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
+                <span className="text-[10px] font-mono text-amber-700 px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-200">
                   Sample Offering
                 </span>
               )}
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-2">{program.title}</h3>
-            <p className="text-xs text-slate-400 mb-6">
-              Mode: <span className="text-slate-200">{program.deliveryMode}</span> • Duration: <span className="text-slate-200">{program.duration}</span> • Pricing: <span className="text-emerald-400 font-semibold">{program.isFree ? 'Free' : program.buddyPrice !== undefined && program.buddyPrice > 0 ? `1 Person: ₹${program.price.toLocaleString('en-IN')} | Buddy Offer: ₹${program.buddyPrice.toLocaleString('en-IN')}` : `₹${program.price.toLocaleString('en-IN')}`}</span>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">{program.title}</h3>
+            <p className="text-xs text-slate-500 mb-6">
+              Mode: <span className="text-slate-800">{program.deliveryMode}</span> • Duration: <span className="text-slate-800">{program.duration}</span> • Pricing: <span className="text-emerald-700 font-semibold">{program.isFree ? 'Free' : program.buddyPrice !== undefined && program.buddyPrice > 0 ? `1 Person: ₹${program.price.toLocaleString('en-IN')} | Buddy Offer: ₹${program.buddyPrice.toLocaleString('en-IN')}` : `₹${program.price.toLocaleString('en-IN')}`}</span>
             </p>
 
             {errorMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-red-950/40 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
+              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 flex-shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -155,8 +155,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
             <form onSubmit={handleSubmit} className="space-y-4 text-left">
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Full Name <span className="text-red-400">*</span>
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                  Full Name <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
@@ -164,14 +164,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Alex Johnson"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Email Address <span className="text-red-400">*</span>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Email Address <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="email"
@@ -179,13 +179,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Phone / WhatsApp Number <span className="text-red-400">*</span>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Phone / WhatsApp Number <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="tel"
@@ -193,15 +193,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Profession / Occupation <span className="text-red-400">*</span>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Profession / Occupation <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -209,18 +209,18 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     value={profession}
                     onChange={(e) => setProfession(e.target.value)}
                     placeholder="e.g. Student, Developer, Freelancer"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
                     Experience Level
                   </label>
                   <select
                     value={experienceLevel}
                     onChange={(e) => setExperienceLevel(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 text-sm transition-colors"
                   >
                     <option value="Beginner">Beginner (Little or no coding experience)</option>
                     <option value="Intermediate">Intermediate (Know programming basics / syntax)</option>
@@ -230,7 +230,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
                   What do you hope to build? (Optional)
                 </label>
                 <textarea
@@ -238,7 +238,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Tell us about your learning goals or project ideas..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                 />
               </div>
 
@@ -262,7 +262,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </button>
               </div>
 
-              <p className="text-[11px] text-slate-400 text-center">
+              <p className="text-[11px] text-slate-500 text-center">
                 Registration details are submitted directly to Genoid Tech. We respect your privacy.
               </p>
             </form>

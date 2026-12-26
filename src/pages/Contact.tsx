@@ -73,13 +73,13 @@ export const Contact: React.FC = () => {
       
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto">
-        <span className="text-xs uppercase font-mono tracking-widest text-electric-400 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-500/20">
+        <span className="text-xs uppercase font-mono tracking-widest text-blue-600 px-3 py-1 rounded-md bg-blue-500/10 border border-blue-200">
           Get in Touch
         </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mt-4 mb-4">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-4 mb-4">
           Contact Genoid Tech
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
           Have questions regarding cohorts, workshops, collaboration opportunities, or technical inquiries? Send us a message or connect through our official channels.
         </p>
       </div>
@@ -88,33 +88,33 @@ export const Contact: React.FC = () => {
         
         {/* Contact Information & Channels */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="p-6 sm:p-8 rounded-2xl bg-navy-900/60 border border-slate-800 space-y-6">
-            <h3 className="text-lg font-bold text-white">Direct Channels</h3>
+          <div className="p-6 sm:p-8 rounded-2xl bg-white/60 border border-slate-200 space-y-6">
+            <h3 className="text-lg font-bold text-slate-900">Direct Channels</h3>
 
-            <div className="space-y-4 text-xs sm:text-sm text-slate-300">
+            <div className="space-y-4 text-xs sm:text-sm text-slate-600">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 flex-shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-200 flex items-center justify-center text-blue-600 flex-shrink-0">
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block font-mono text-xs">Official Email</span>
-                  <a href={`mailto:${BRAND.contact.email}`} className="text-white hover:text-electric-400 transition-colors font-medium">
+                  <span className="text-slate-500 block font-mono text-xs">Official Email</span>
+                  <a href={`mailto:${BRAND.contact.email}`} className="text-slate-900 hover:text-blue-600 transition-colors font-medium">
                     {BRAND.contact.email}
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-700 flex-shrink-0">
                   <MessageSquare className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block font-mono text-xs">WhatsApp Channel</span>
+                  <span className="text-slate-500 block font-mono text-xs">WhatsApp Channel</span>
                   <a
                     href={BRAND.social.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium"
+                    className="text-emerald-700 hover:text-emerald-700 flex items-center gap-1 font-medium"
                   >
                     <span>Join Official Channel</span>
                     <ExternalLink className="w-3 h-3" />
@@ -127,15 +127,15 @@ export const Contact: React.FC = () => {
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block font-mono text-xs">Response Window</span>
+                  <span className="text-slate-500 block font-mono text-xs">Response Window</span>
                   <span>{BRAND.contact.communitySchedule}</span>
                 </div>
               </div>
             </div>
 
             {/* Social Channels */}
-            <div className="pt-4 border-t border-slate-800/80">
-              <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block mb-3">
+            <div className="pt-4 border-t border-slate-200">
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-500 block mb-3">
                 Social Networks
               </span>
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -143,9 +143,9 @@ export const Contact: React.FC = () => {
                   href={BRAND.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-navy-950 border border-slate-800 hover:border-red-500/50 flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-500/50 flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
                 >
-                  <YoutubeIcon className="w-4 h-4 text-red-400" />
+                  <YoutubeIcon className="w-4 h-4 text-red-600" />
                   <span>YouTube</span>
                 </a>
 
@@ -153,7 +153,7 @@ export const Contact: React.FC = () => {
                   href={BRAND.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-navy-950 border border-slate-800 hover:border-pink-500/50 flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-500/50 flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
                 >
                   <InstagramIcon className="w-4 h-4 text-pink-400" />
                   <span>Instagram</span>
@@ -163,9 +163,9 @@ export const Contact: React.FC = () => {
                   href={BRAND.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-navy-950 border border-slate-800 hover:border-blue-500/50 flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
                 >
-                  <LinkedinIcon className="w-4 h-4 text-blue-400" />
+                  <LinkedinIcon className="w-4 h-4 text-blue-600" />
                   <span>LinkedIn</span>
                 </a>
 
@@ -173,9 +173,9 @@ export const Contact: React.FC = () => {
                   href={BRAND.social.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2.5 rounded-xl bg-navy-950 border border-slate-800 hover:border-emerald-500/50 flex items-center gap-2 text-slate-300 hover:text-white transition-colors"
+                  className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500/50 flex items-center gap-2 text-slate-600 hover:text-slate-900 transition-colors"
                 >
-                  <MessageSquare className="w-4 h-4 text-emerald-400" />
+                  <MessageSquare className="w-4 h-4 text-emerald-700" />
                   <span>WhatsApp</span>
                 </a>
               </div>
@@ -184,14 +184,14 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Contact Form */}
-        <div className="lg:col-span-2 p-6 sm:p-10 rounded-2xl bg-navy-900/60 border border-slate-800 shadow-xl backdrop-blur-md">
+        <div className="lg:col-span-2 p-6 sm:p-10 rounded-2xl bg-white/60 border border-slate-200 shadow-xl backdrop-blur-md">
           {isSuccess ? (
             <div className="text-center py-12 space-y-4 animate-in fade-in">
-              <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto">
+              <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-200 flex items-center justify-center text-emerald-700 mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-bold text-white">Message Transmitted!</h3>
-              <p className="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+              <h3 className="text-2xl font-bold text-slate-900">Message Transmitted!</h3>
+              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                 Thank you for reaching out to Genoid Tech. Your message has been safely saved to our inbox, and an instructor or admissions representative will respond within 24 hours.
               </p>
               <button
@@ -203,10 +203,10 @@ export const Contact: React.FC = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
-              <h3 className="text-xl font-bold text-white mb-2">Send Us an Inquiry</h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Send Us an Inquiry</h3>
 
               {errorMessage && (
-                <div className="p-3.5 rounded-xl bg-red-950/40 border border-red-800/60 text-red-300 text-xs flex items-center gap-2">
+                <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 flex-shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
@@ -214,8 +214,8 @@ export const Contact: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Your Name <span className="text-red-400">*</span>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Your Name <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="text"
@@ -223,13 +223,13 @@ export const Contact: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Samarth Gupta"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Email Address <span className="text-red-400">*</span>
+                  <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                    Email Address <span className="text-red-600">*</span>
                   </label>
                   <input
                     type="email"
@@ -237,14 +237,14 @@ export const Contact: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="samarth@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Subject <span className="text-red-400">*</span>
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                  Subject <span className="text-red-600">*</span>
                 </label>
                 <input
                   type="text"
@@ -252,13 +252,13 @@ export const Contact: React.FC = () => {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="e.g. Question regarding the Applied AI Cohort"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Message <span className="text-red-400">*</span>
+                <label className="block text-xs font-medium text-slate-600 mb-1.5">
+                  Message <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   required
@@ -266,7 +266,7 @@ export const Contact: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Write your question, project details, or learning background here..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
                 />
               </div>
 
@@ -288,7 +288,7 @@ export const Contact: React.FC = () => {
                 )}
               </button>
 
-              <p className="text-[11px] text-slate-400 text-center">
+              <p className="text-[11px] text-slate-500 text-center">
                 Submissions are processed by Genoid Tech's communication engine. We never sell or share contact details.
               </p>
             </form>

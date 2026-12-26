@@ -49,37 +49,37 @@ export const Resources: React.FC = () => {
       
       {/* 1. Header Section matching existing site template */}
       <div className="text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900 border border-slate-700/80 shadow-inner mb-4">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-300 shadow-inner mb-4">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-mono tracking-wider font-semibold text-slate-300 uppercase">
+          <span className="text-xs font-mono tracking-wider font-semibold text-slate-600 uppercase">
             Genoid Tech Blog
           </span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-4">
-          Learn • Build • <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-emerald-400">Grow</span>
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          Learn • Build • <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-emerald-600">Grow</span>
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
           Tech insights, practical tutorials, and real-world guides on AI, web development, automation, and more — all in one place.
         </p>
       </div>
 
       {/* 2. Search & Category Filter Bar matching Programs.tsx */}
-      <div className="p-6 rounded-2xl bg-navy-900/60 border border-slate-800 backdrop-blur-sm space-y-4">
+      <div className="p-6 rounded-2xl bg-white/60 border border-slate-200 backdrop-blur-sm space-y-4">
         {/* Search Input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search articles by keyword, topic, or technology..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700/80 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-white placeholder-slate-500 text-sm transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-slate-900 placeholder-slate-400 text-sm transition-colors"
           />
         </div>
 
         {/* Category Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          <span className="text-xs font-mono text-slate-400 whitespace-nowrap mr-2">Category:</span>
+          <span className="text-xs font-mono text-slate-500 whitespace-nowrap mr-2">Category:</span>
           {categories.map((cat) => (
             <button
               key={cat}
@@ -87,7 +87,7 @@ export const Resources: React.FC = () => {
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedCategory === cat
                   ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/30 font-bold'
-                  : 'bg-navy-950/80 text-slate-400 hover:text-white border border-slate-800 hover:border-slate-700'
+                  : 'bg-slate-50/80 text-slate-500 hover:text-slate-900 border border-slate-200 hover:border-slate-300'
               }`}
             >
               {cat}
@@ -98,7 +98,7 @@ export const Resources: React.FC = () => {
 
       {/* 3. Featured Big Card matching existing card styling */}
       {featuredArticle && !searchQuery && (selectedCategory === 'All' || selectedCategory === featuredArticle.category) && (
-        <div className="group relative rounded-2xl bg-navy-900/60 border border-slate-800 hover:border-slate-700 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:shadow-card-hover backdrop-blur-sm overflow-hidden">
+        <div className="group relative rounded-2xl bg-white/60 border border-slate-200 hover:border-slate-300 p-6 sm:p-8 lg:p-10 transition-all duration-300 hover:shadow-card-hover backdrop-blur-sm overflow-hidden">
           {/* Top ambient highlight line */}
           <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-electric-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
@@ -107,28 +107,28 @@ export const Resources: React.FC = () => {
             <div className="flex-1 space-y-4">
               {/* Metadata Badges */}
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+                <span className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
                   Featured Article
                 </span>
-                <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
                   {formatDate(featuredArticle.publishedAt)}
                 </span>
-                <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                <span className="text-xs font-mono text-slate-500 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" />
                   {featuredArticle.readTime}
                 </span>
               </div>
 
               {/* Title with "Python for AI" colored in emerald */}
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white group-hover:text-electric-400 transition-colors tracking-tight leading-tight">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors tracking-tight leading-tight">
                 <Link to={`/resources/${featuredArticle.slug}`}>
-                  Getting Started with <span className="text-emerald-400">Python for AI</span>
+                  Getting Started with <span className="text-emerald-700">Python for AI</span>
                 </Link>
               </h2>
 
               {/* Excerpt */}
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl font-normal">
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-normal">
                 {featuredArticle.excerpt}
               </p>
 
@@ -137,7 +137,7 @@ export const Resources: React.FC = () => {
                 {featuredArticle.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60"
+                    className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-300"
                   >
                     #{tag}
                   </span>
@@ -161,15 +161,15 @@ export const Resources: React.FC = () => {
           const isFullStack = art.category === 'Full-Stack Dev'
 
           const badgeClass = isAI
-            ? 'bg-emerald-950/60 text-emerald-400 border-emerald-800/40'
+            ? 'bg-emerald-50 text-emerald-600 border-emerald-200'
             : isFullStack
-            ? 'bg-blue-950/60 text-blue-400 border-blue-800/40'
-            : 'bg-blue-950/60 text-electric-400 border-blue-800/40'
+            ? 'bg-blue-50 text-blue-600 border-blue-200'
+            : 'bg-blue-50 text-electric-400 border-blue-200'
 
           return (
             <div
               key={art.id}
-              className="group relative p-6 sm:p-7 rounded-2xl bg-navy-900/60 border border-slate-800 hover:border-slate-700 hover:bg-navy-850/70 transition-all duration-300 flex flex-col justify-between hover:shadow-card-hover hover:-translate-y-1 backdrop-blur-sm overflow-hidden"
+              className="group relative p-6 sm:p-7 rounded-2xl bg-white/60 border border-slate-200 hover:border-slate-300 hover:bg-slate-50/70 transition-all duration-300 flex flex-col justify-between hover:shadow-card-hover hover:-translate-y-1 backdrop-blur-sm overflow-hidden"
             >
               {/* Top ambient highlight line */}
               <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-electric-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -181,7 +181,7 @@ export const Resources: React.FC = () => {
                     {art.category}
                   </span>
                   
-                  <div className="flex items-center gap-2.5 text-[11px] font-mono text-slate-400">
+                  <div className="flex items-center gap-2.5 text-[11px] font-mono text-slate-500">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {formatDate(art.publishedAt)}
@@ -194,14 +194,14 @@ export const Resources: React.FC = () => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-electric-400 transition-colors mb-2.5 leading-snug">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2.5 leading-snug">
                   <Link to={`/resources/${art.slug}`}>
                     {art.title}
                   </Link>
                 </h3>
 
                 {/* Excerpt */}
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5 font-normal line-clamp-3">
+                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-5 font-normal line-clamp-3">
                   {art.excerpt}
                 </p>
 
@@ -210,7 +210,7 @@ export const Resources: React.FC = () => {
                   {art.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60"
+                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-300"
                     >
                       #{tag}
                     </span>
@@ -223,10 +223,10 @@ export const Resources: React.FC = () => {
       </div>
 
       {filteredArticles.length === 0 && (
-        <div className="text-center py-16 px-4 rounded-2xl bg-navy-900/40 border border-slate-800">
-          <BookOpen className="w-10 h-10 text-slate-600 mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-white mb-1">No articles found</h3>
-          <p className="text-xs text-slate-400">
+        <div className="text-center py-16 px-4 rounded-2xl bg-white/40 border border-slate-200">
+          <BookOpen className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+          <h3 className="text-lg font-bold text-slate-900 mb-1">No articles found</h3>
+          <p className="text-xs text-slate-500">
             Try adjusting your search terms or selecting a different category.
           </p>
         </div>

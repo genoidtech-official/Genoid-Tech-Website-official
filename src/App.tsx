@@ -20,11 +20,11 @@ import { Profile } from './pages/Profile'
 const NotFound: React.FC = () => {
   return (
     <div className="max-w-xl mx-auto px-4 py-28 text-center space-y-6">
-      <div className="text-6xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+      <div className="text-6xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-emerald-600">
         404
       </div>
-      <h2 className="text-2xl font-bold text-white">Page Not Found</h2>
-      <p className="text-sm text-slate-400 leading-relaxed">
+      <h2 className="text-2xl font-bold text-slate-900">Page Not Found</h2>
+      <p className="text-sm text-slate-500 leading-relaxed">
         The page you are looking for doesn't exist or has been relocated within the Genoid Tech directory.
       </p>
       <Link

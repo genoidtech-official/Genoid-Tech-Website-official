@@ -48,21 +48,21 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         <img
           src={logoImg}
           alt="Genoid Tech Logo"
-          className={`${current.img} rounded-full object-contain ring-1 ring-white/10 group-hover:ring-blue-400/50 group-hover:scale-105 transition-all duration-300 shadow-md shadow-blue-500/10`}
+          className={`${current.img} rounded-full object-contain ring-1 ring-slate-200 bg-white group-hover:ring-blue-400 group-hover:scale-105 transition-all duration-300 shadow-sm`}
         />
       </div>
 
       {/* Text-based Genoid Tech brand wordmark */}
       {showWordmark && (
         <div className="flex flex-col">
-          <div className={`font-bold tracking-tight text-white flex items-center gap-1.5 ${current.text}`}>
+          <div className={`font-bold tracking-tight text-slate-900 flex items-center gap-1.5 ${current.text}`}>
             <span>GENOID</span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-electric-400 to-blue-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-electric-500">
               TECH
             </span>
           </div>
           {showTagline && (
-            <span className={`uppercase font-mono tracking-widest text-slate-400 -mt-0.5 group-hover:text-slate-300 transition-colors ${current.tagline}`}>
+            <span className={`uppercase font-mono tracking-widest text-slate-500 -mt-0.5 group-hover:text-slate-700 transition-colors ${current.tagline}`}>
               Learn • Build • Grow
             </span>
           )}
