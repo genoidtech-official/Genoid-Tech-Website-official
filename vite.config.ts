@@ -92,7 +92,7 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 100_000_000,
     cssCodeSplit: false,
-    copyPublicDir: false,
+    copyPublicDir: true,
     emptyOutDir: true,
     rolldownOptions: {
       output: {

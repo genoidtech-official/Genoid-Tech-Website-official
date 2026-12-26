@@ -306,7 +306,7 @@ export const ProjectBanner: React.FC<ProjectBannerProps> = ({ bannerType, title,
               <span className="w-1.5 h-1.5 rounded-full bg-red-400/80" />
               <span className="w-1.5 h-1.5 rounded-full bg-yellow-400/80" />
               <span className="w-1.5 h-1.5 rounded-full bg-green-400/80" />
-              <span className="text-[7px] font-mono text-blue-300 ml-1">genoidtech.com</span>
+              <span className="text-[7px] font-mono text-blue-300 ml-1">genoidtech.in</span>
             </div>
             <div className="h-14 rounded bg-gradient-to-tr from-navy-950 via-blue-950 to-indigo-950 p-1.5 flex flex-col justify-between">
               <div className="space-y-1">
