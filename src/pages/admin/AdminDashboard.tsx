@@ -69,13 +69,17 @@ export const AdminDashboard: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<'overview' | 'programs' | 'projects' | 'articles' | 'certificates' | 'registrations' | 'messages' | 'backend'>('overview')
 
-  // Program Modal State
+  // Program Modal State (Add & Edit)
   const [isAddProgramOpen, setIsAddProgramOpen] = useState(false)
+  const [editingProgramId, setEditingProgramId] = useState<string | null>(null)
   const [newProgTitle, setNewProgTitle] = useState('')
   const [newProgTopic, setNewProgTopic] = useState('')
   const [newProgLevel, setNewProgLevel] = useState('')
   const [newProgMode, setNewProgMode] = useState('')
   const [newProgDuration, setNewProgDuration] = useState('')
+  const [newProgLanguage, setNewProgLanguage] = useState('')
+  const [newProgStatus, setNewProgStatus] = useState<Program['status']>('Upcoming')
+  const [newProgStartDate, setNewProgStartDate] = useState('')
   const [newProgPrice, setNewProgPrice] = useState('')
   const [newProgBuddyPrice, setNewProgBuddyPrice] = useState('')
   const [newProgIsFree, setNewProgIsFree] = useState(false)
@@ -171,46 +175,103 @@ export const AdminDashboard: React.FC = () => {
     })
   }
 
-  const handleCreateProgram = async (e: React.FormEvent) => {
-    e.preventDefault()
-    const slug = newProgTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-    const parsedPrice = newProgIsFree ? 0 : (Number(newProgPrice) || 0)
-    const parsedBuddyPrice = newProgIsFree ? 0 : (newProgBuddyPrice.trim() !== '' ? Number(newProgBuddyPrice) : undefined)
-    await addProgram({
-      slug,
-      title: newProgTitle.trim(),
-      topic: newProgTopic.trim(),
-      level: newProgLevel.trim(),
-      deliveryMode: newProgMode.trim(),
-      duration: newProgDuration.trim(),
-      language: 'English',
-      price: parsedPrice,
-      buddyPrice: parsedBuddyPrice,
-      isFree: newProgIsFree,
-      status: 'Upcoming',
-      isPublished: true,
-      isSampleData: false,
-      shortDescription: newProgDesc.trim(),
-      fullDescription: newProgDesc.trim(),
-      registrationUrl: newProgRegUrl.trim(),
-      prerequisites: ['Basic programming fundamentals'],
-      curriculum: [
-        { week: 'Module 1', title: 'Core Foundations & Architecture', topics: ['Syntax and Setup', 'Core Principles'] },
-        { week: 'Module 2', title: 'Hands-on Implementation', topics: ['Building real-world project', 'Review and Deployment'] }
-      ],
-      learningOutcomes: ['Build and deploy real project from scratch', 'Master modern practical workflows']
-    })
-    setIsAddProgramOpen(false)
+  const resetProgramForm = () => {
+    setEditingProgramId(null)
     setNewProgTitle('')
     setNewProgTopic('')
     setNewProgLevel('')
     setNewProgMode('')
     setNewProgDuration('')
+    setNewProgLanguage('')
+    setNewProgStatus('Upcoming')
+    setNewProgStartDate('')
     setNewProgPrice('')
     setNewProgBuddyPrice('')
     setNewProgIsFree(false)
     setNewProgDesc('')
     setNewProgRegUrl('')
+  }
+
+  const openAddProgram = () => {
+    resetProgramForm()
+    setIsAddProgramOpen(true)
+  }
+
+  const openEditProgram = (p: Program) => {
+    setEditingProgramId(p.id)
+    setNewProgTitle(p.title)
+    setNewProgTopic(p.topic)
+    setNewProgLevel(p.level)
+    setNewProgMode(p.deliveryMode)
+    setNewProgDuration(p.duration)
+    setNewProgLanguage(p.language || 'English')
+    setNewProgStatus(p.status)
+    setNewProgStartDate(p.startDate || '')
+    setNewProgPrice(p.isFree ? '' : String(p.price ?? ''))
+    setNewProgBuddyPrice(p.isFree || p.buddyPrice === undefined || p.buddyPrice === 0 ? '' : String(p.buddyPrice))
+    setNewProgIsFree(Boolean(p.isFree))
+    setNewProgDesc(p.shortDescription || p.fullDescription || '')
+    setNewProgRegUrl(p.registrationUrl || '')
+    setIsAddProgramOpen(true)
+  }
+
+  const closeProgramModal = () => {
+    setIsAddProgramOpen(false)
+    resetProgramForm()
+  }
+
+  const handleSaveProgram = async (e: React.FormEvent) => {
+    e.preventDefault()
+    const slug = newProgTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
+    const parsedPrice = newProgIsFree ? 0 : (Number(newProgPrice) || 0)
+    const parsedBuddyPrice = newProgIsFree ? 0 : (newProgBuddyPrice.trim() !== '' ? Number(newProgBuddyPrice) : 0)
+
+    if (editingProgramId) {
+      await updateProgram(editingProgramId, {
+        title: newProgTitle.trim(),
+        topic: newProgTopic.trim(),
+        level: newProgLevel.trim(),
+        deliveryMode: newProgMode.trim(),
+        duration: newProgDuration.trim(),
+        language: newProgLanguage.trim() || 'English',
+        status: newProgStatus,
+        startDate: newProgStartDate.trim(),
+        price: parsedPrice,
+        buddyPrice: parsedBuddyPrice,
+        isFree: newProgIsFree,
+        shortDescription: newProgDesc.trim(),
+        fullDescription: newProgDesc.trim(),
+        registrationUrl: newProgRegUrl.trim(),
+      })
+    } else {
+      await addProgram({
+        slug,
+        title: newProgTitle.trim(),
+        topic: newProgTopic.trim(),
+        level: newProgLevel.trim(),
+        deliveryMode: newProgMode.trim(),
+        duration: newProgDuration.trim(),
+        language: newProgLanguage.trim() || 'English',
+        price: parsedPrice,
+        buddyPrice: parsedBuddyPrice > 0 ? parsedBuddyPrice : undefined,
+        isFree: newProgIsFree,
+        status: newProgStatus,
+        startDate: newProgStartDate.trim(),
+        isPublished: true,
+        isSampleData: false,
+        shortDescription: newProgDesc.trim(),
+        fullDescription: newProgDesc.trim(),
+        registrationUrl: newProgRegUrl.trim(),
+        prerequisites: ['Basic programming fundamentals'],
+        curriculum: [
+          { week: 'Module 1', title: 'Core Foundations & Architecture', topics: ['Syntax and Setup', 'Core Principles'] },
+          { week: 'Module 2', title: 'Hands-on Implementation', topics: ['Building real-world project', 'Review and Deployment'] }
+        ],
+        learningOutcomes: ['Build and deploy real project from scratch', 'Master modern practical workflows']
+      })
+    }
+
+    closeProgramModal()
   }
 
   const handleCreateCertificate = async (e: React.FormEvent) => {
@@ -477,7 +538,7 @@ export const AdminDashboard: React.FC = () => {
               <h3 className="text-lg font-bold text-slate-900">Administrative Actions</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <button
-                  onClick={() => setIsAddProgramOpen(true)}
+                  onClick={openAddProgram}
                   className="p-4 rounded-xl bg-slate-100/80 hover:bg-slate-200 border border-slate-300 text-left transition-colors flex items-center gap-3"
                 >
                   <Plus className="w-5 h-5 text-blue-600" />
@@ -563,7 +624,7 @@ export const AdminDashboard: React.FC = () => {
               <p className="text-xs text-slate-500">Add, edit, publish, or archive learning cohorts and registration links.</p>
             </div>
             <button
-              onClick={() => setIsAddProgramOpen(true)}
+              onClick={openAddProgram}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 transition-colors self-start sm:self-auto"
             >
               <Plus className="w-4 h-4" />
@@ -630,13 +691,22 @@ export const AdminDashboard: React.FC = () => {
                       </button>
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <button
-                        onClick={() => deleteProgram(p.id)}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
-                        title="Delete Program"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="inline-flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => openEditProgram(p)}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                          title="Edit Program"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => deleteProgram(p.id)}
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
+                          title="Delete Program"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -1108,18 +1178,20 @@ export const AdminDashboard: React.FC = () => {
         </div>
       )}
 
-      {/* MODAL: ADD PROGRAM */}
+      {/* MODAL: ADD / EDIT PROGRAM */}
       {isAddProgramOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
           <div className="w-full max-w-lg bg-white border border-slate-300 rounded-2xl p-6 sm:p-8 space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h3 className="text-lg font-bold text-slate-900">Add New Learning Program</h3>
-              <button onClick={() => setIsAddProgramOpen(false)} className="text-slate-500 hover:text-slate-900">
+              <h3 className="text-lg font-bold text-slate-900">
+                {editingProgramId ? 'Edit Learning Program' : 'Add New Learning Program'}
+              </h3>
+              <button onClick={closeProgramModal} className="text-slate-500 hover:text-slate-900">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateProgram} className="space-y-3 text-xs">
+            <form onSubmit={handleSaveProgram} className="space-y-3 text-xs">
               <div>
                 <label className="block text-slate-600 mb-1">Program Title</label>
                 <input
@@ -1179,6 +1251,45 @@ export const AdminDashboard: React.FC = () => {
                     value={newProgDuration}
                     onChange={(e) => setNewProgDuration(e.target.value)}
                     placeholder="e.g. 6 Weeks"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-slate-600 mb-1">Language</label>
+                  <input
+                    type="text"
+                    value={newProgLanguage}
+                    onChange={(e) => setNewProgLanguage(e.target.value)}
+                    placeholder="e.g. English / Tamil"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-slate-600 mb-1">Status</label>
+                  <select
+                    value={newProgStatus}
+                    onChange={(e) => setNewProgStatus(e.target.value as Program['status'])}
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900"
+                  >
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Enrolling">Enrolling</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Archived">Archived</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-slate-600 mb-1">Start Date</label>
+                  <input
+                    type="text"
+                    value={newProgStartDate}
+                    onChange={(e) => setNewProgStartDate(e.target.value)}
+                    placeholder="e.g. Jan 15, 2027"
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400"
                   />
                 </div>
@@ -1254,7 +1365,7 @@ export const AdminDashboard: React.FC = () => {
               <div className="pt-3 flex gap-3">
                 <button
                   type="button"
-                  onClick={() => setIsAddProgramOpen(false)}
+                  onClick={closeProgramModal}
                   className="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900"
                 >
                   Cancel
@@ -1263,7 +1374,7 @@ export const AdminDashboard: React.FC = () => {
                   type="submit"
                   className="flex-1 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 font-semibold text-white shadow-md shadow-blue-600/30"
                 >
-                  Save & Publish
+                  {editingProgramId ? 'Save Changes' : 'Save & Publish'}
                 </button>
               </div>
             </form>
